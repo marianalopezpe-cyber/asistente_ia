@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Maqueta académica del asistente de Biblioteca RIWI.">
+  <title>Asistente del Clan | Biblioteca RIWI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <main class="asistente" id="inicio">
+
+    <!-- ENCABEZADO -->
+
+    <header class="top">
+      <div class="brand-icon">📚</div>
+
+      <div class="brand-copy">
+        <h1>Asistente del clan</h1>
+        <p>
+          <span class="dot"></span>
+          Biblioteca RIWI · Prototipo académico
+        </p>
+      </div>
+
+      <a class="reset" href="#inicio"
+         aria-label="Volver al inicio"
+         title="Reiniciar recorrido">↻</a>
+
+      <!-- AVISO DE LÍMITES -->
+
+      <p class="aviso">
+        <strong>Antes de comenzar: conoce mis límites.</strong>
+        Soy una maqueta construida únicamente con HTML y CSS.
+        No estoy conectada a una inteligencia artificial ni a una
+        base de datos real. No compartas contraseñas, documentos
+        ni información personal. Si no tengo un dato verificado,
+        te lo diré.
+      </p>
+    </header>
+
+
+    <!-- CONTROLES PARA RECORRER LOS ESTADOS -->
+
+    <input class="screen-control" type="radio"
+           name="screen" id="empty" checked>
+
+    <input class="screen-control" type="radio"
+           name="screen" id="loading">
+
+    <input class="screen-control" type="radio"
+           name="screen" id="answer">
+
+    <input class="screen-control" type="radio"
+           name="screen" id="error">
+
+
+    <!-- CONVERSACIÓN -->
+
+    <section class="chat">
+
+      <div class="welcome">
+        <span class="spark">✦</span>
+        <h2>¡Hola! ¿En qué puedo ayudarte?</h2>
+        <p>Selecciona una consulta para comenzar.</p>
+      </div>
+
+
+      <!-- CONSULTAS DE EJEMPLO -->
+
+      <div class="quick-questions">
+
+        <p class="section-label">CONSULTAS DE EJEMPLO</p>
+
+        <label class="choice" for="answer">
+          <span>📖</span>
+          <span>
+            <b>¿Qué libros hay disponibles?</b>
+            <small>Consultar el catálogo</small>
+          </span>
+          <span class="arrow">›</span>
+        </label>
+
+        <label class="choice" for="error">
+          <span>📍</span>
+          <span>
+            <b>¿Cuál es la dirección exacta?</b>
+            <small>Consultar información no disponible</small>
+          </span>
+          <span class="arrow">›</span>
+        </label>
+
+        <label class="choice" for="loading">
+          <span>⏳</span>
+          <span>
+            <b>Ver estado de consulta</b>
+            <small>Demostración del estado de carga</small>
+          </span>
+          <span class="arrow">›</span>
+        </label>
+
+      </div>
+
+
+      <!-- ESTADO 1: VACÍO -->
+
+      <section class="estado empty-state">
+
+        <div class="state-icon">💬</div>
+
+        <h3>Conversación nueva</h3>
+
+        <p>
+          Todavía no has realizado una consulta.
+          Selecciona una de las preguntas de ejemplo
+          para comenzar.
+        </p>
+
+      </section>
+
+
+      <!-- ESTADO 2: CARGANDO -->
+
+      <section class="estado loading-state">
+
+        <div class="mensaje usuario">
+          ¿Puedes revisar la información?
+        </div>
+
+        <div class="mensaje asistente">
+
+          <strong>Asistente del clan</strong>
+
+          <div class="typing">
+            <i></i>
+            <i></i>
+            <i></i>
+          </div>
+
+          <p>Revisando la información de demostración...</p>
+
+        </div>
+
+        <p class="state-note">
+          Estado de carga ilustrativo.
+          No se realiza una búsqueda real.
+        </p>
+
+        <label class="back-link" for="empty">
+          Volver al inicio
+        </label>
+
+      </section>
+
+
+      <!-- ESTADO 3: RESPUESTA -->
+
+      <section class="estado answer-state">
+
+        <div class="mensaje usuario">
+          ¿Qué libros hay disponibles?
+        </div>
+
+        <div class="mensaje asistente">
+
+          <strong>Asistente del clan</strong>
+
+          <p>
+            En el catálogo de demostración aparece
+            <strong>“Pensar como programador”</strong>,
+            de Lucía Restrepo, marcado como disponible.
+            Ten presente que este registro es un ejemplo
+            y no confirma disponibilidad real.
+          </p>
+
+          <p class="fuente">
+            Fuente:
+            <a href="#source-info">
+              Catálogo de demostración de Biblioteca RIWI
+            </a>
+          </p>
+
+        </div>
+
+        <p class="state-note">
+          Respuesta de ejemplo basada en un registro ficticio.
+        </p>
+
+        <label class="back-link" for="empty">
+          Volver al inicio
+        </label>
+
+      </section>
+
+
+      <!-- ESTADO 4: ERROR HONESTO -->
+
+      <section class="estado error-state">
+
+        <div class="mensaje usuario">
+          ¿Cuál es la dirección exacta de la biblioteca?
+        </div>
+
+        <div class="mensaje asistente error">
+
+          <strong>No tengo ese dato.</strong>
+
+          <p>
+            No contamos con una dirección oficial verificada
+            en esta maqueta. Prefiero no inventar información.
+            Puedes consultar directamente al equipo de la biblioteca.
+          </p>
+
+          <p class="fuente">
+            Fuente: información oficial no disponible.
+            Se requiere confirmación humana.
+          </p>
+
+          <a class="humano" href="#human">
+            Hablar con una persona
+          </a>
+
+        </div>
+
+        <p class="state-note">
+          Error honesto: el asistente reconoce que no tiene
+          información suficiente.
+        </p>
+
+        <label class="back-link" for="empty">
+          Volver al inicio
+        </label>
+
+      </section>
+
+    </section>
+
+
+    <!-- FORMULARIO -->
+
+    <form class="formulario" action="#inicio" method="get">
+
+      <label for="demo-question">
+        ¿Qué te gustaría preguntarme?
+      </label>
+
+      <input
+        type="text"
+        id="demo-question"
+        name="pregunta"
+        placeholder="Ej. ¿Cómo puedo solicitar un préstamo?"
+        disabled
+      >
+
+      <button type="button" disabled>
+        Enviar
+      </button>
+
+      <small>
+        Campo ilustrativo: esta versión HTML/CSS no procesa
+        preguntas escritas por el usuario.
+      </small>
+
+    </form>
+
+
+    <!-- SALIDA A UNA PERSONA -->
+     
+    <section class="human-card" id="human">
+
+      <div class="human-symbol">👤</div>
+
+      <div>
+        <h2>¿Necesitas ayuda de una persona?</h2>
+
+        <p>
+          Si necesitas confirmar horarios, dirección,
+          préstamos o información que no esté disponible,
+          solicita orientación al equipo de la biblioteca.
+        </p>
+      </div>
+
+      <a class="humano"
+         href="mailto:contacto@biblioteca-riwi.example?subject=Consulta%20Biblioteca%20RIWI">
+        Hablar con un coach
+      </a>
+
+    </section>
+
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer id="source-info">
+
+      <span>Biblioteca RIWI · Trayecto 2 · Semana 1 de IA</span>
+
+      <span>Maqueta académica HTML + CSS</span>
+
+    </footer>
+
+  </main>
+
+</body>
+</html>
