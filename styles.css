@@ -1,7 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Ubuntu:wght@400;500;700&display=swap');
 
-/* VARIABLES Y CONFIGURACIÓN GENERAL*/
-
 :root {
     --purple: #7047eb;
     --deep: #4f2db5;
@@ -22,33 +20,24 @@ html {
 body {
     margin: 0;
     padding: 24px 14px;
-    background:
-        radial-gradient(circle at 10% 5%, #eee5ff, transparent 34%),
-        #f7f4ff;
+    background: radial-gradient(circle at 10% 5%, #eee5ff, transparent 34%), #f7f4ff;
     color: var(--ink);
     font-family: Ubuntu, 'DM Sans', system-ui, sans-serif;
 }
 
-
-/* CONTENEDOR PRINCIPAL */
-
 .asistente {
-    max-width: 720px;
+    max-width: 900px;
     margin: auto;
-    padding: 22px;
+    padding: 24px;
     background: #fff;
     border: 1px solid #eee8fa;
     border-radius: 22px;
     box-shadow: 0 18px 55px #3623691f;
 }
 
-
-/* ENCABEZADO*/
-
 .top {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
     gap: 13px;
 }
 
@@ -56,13 +45,13 @@ body {
 .spark {
     display: grid;
     place-items: center;
-    width: 48px;
-    height: 48px;
+    flex: 0 0 auto;
+    width: 54px;
+    height: 54px;
     border-radius: 16px;
     background: linear-gradient(145deg, #855cff, #592bc7);
     color: #fff;
-    font-size: 23px;
-    flex-shrink: 0;
+    font-size: 25px;
 }
 
 .brand-copy {
@@ -72,65 +61,67 @@ body {
 .brand-copy h1 {
     margin: 0 0 5px;
     color: var(--deep);
-    font-size: 1.15rem;
+    font-size: 1.35rem;
 }
 
 .brand-copy p {
     margin: 0;
     color: var(--muted);
-    font-size: .82rem;
+    font-size: .9rem;
 }
 
 .dot {
     display: inline-block;
     width: 8px;
     height: 8px;
+    margin-right: 5px;
     border-radius: 50%;
     background: #69bd70;
-    margin-right: 5px;
 }
 
 .reset {
     display: grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
+    flex: 0 0 auto;
+    width: 46px;
+    height: 46px;
     border: 1px solid var(--border);
-    border-radius: 13px;
+    border-radius: 14px;
     color: var(--purple);
-    font-size: 1.5rem;
-    text-decoration: none;
+    font-size: 1.7rem;
+    cursor: pointer;
+    user-select: none;
+    transition: .2s;
 }
 
-
-/* AVISO DE LÍMITES */
+.reset:hover {
+    background: var(--lav);
+    border-color: #b9a7f4;
+    transform: rotate(-25deg);
+}
 
 .aviso {
-    flex-basis: 100%;
-    margin: 7px 0 16px;
-    padding: 13px 15px;
+    margin: 22px 0 18px;
+    padding: 15px 17px;
     border: 1px solid #f0dca2;
     border-left: 4px solid #edbd42;
     border-radius: 12px;
     background: #fff9e9;
     color: #5f512e;
-    font-size: .88rem;
-    line-height: 1.5;
+    font-size: .9rem;
+    line-height: 1.55;
 }
 
-
-/* ÁREA DE CONVERSACIÓN */
-
 .chat {
-    padding: 16px;
+    padding: 18px;
     border: 1px solid var(--border);
     border-radius: 18px;
     background: #fcfbff;
 }
 
 .welcome {
-    text-align: center;
     padding: 8px 8px 18px;
+    text-align: center;
 }
 
 .spark {
@@ -139,7 +130,7 @@ body {
 
 .welcome h2 {
     margin: 0 0 7px;
-    font-size: 1.15rem;
+    font-size: 1.2rem;
 }
 
 .welcome p {
@@ -149,28 +140,25 @@ body {
 }
 
 .section-label {
-    margin: 0 0 9px;
+    margin: 0 0 10px;
     color: #91899f;
-    font-size: .68rem;
+    font-size: .7rem;
     font-weight: 700;
     letter-spacing: .09em;
 }
 
-
-/* CONSULTAS DE EJEMPLO */
-
 .quick-questions {
     display: grid;
-    gap: 8px;
+    gap: 9px;
 }
 
 .choice {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 11px 13px;
+    padding: 13px 15px;
     border: 1px solid var(--border);
-    border-radius: 13px;
+    border-radius: 14px;
     background: #fff;
     cursor: pointer;
     transition: .2s;
@@ -183,7 +171,7 @@ body {
 }
 
 .choice>span:first-child {
-    font-size: 1.2rem;
+    font-size: 1.25rem;
 }
 
 .choice>span:nth-child(2) {
@@ -196,52 +184,42 @@ body {
 }
 
 .choice b {
-    font-size: .86rem;
+    font-size: .9rem;
 }
 
 .choice small {
-    margin-top: 3px;
+    margin-top: 4px;
     color: var(--muted);
-    font-size: .75rem;
+    font-size: .78rem;
 }
 
 .arrow {
-    font-size: 1.35rem;
     color: var(--purple);
+    font-size: 1.4rem;
 }
-
-
-/* NAVEGACIÓN ENTRE ESTADOS */
-
-.screen-control {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-}
-
-/* Todos los estados permanecen ocultos inicialmente */
 
 .estado {
     display: none;
-    margin-top: 15px;
-    padding-top: 14px;
+    margin-top: 17px;
+    padding-top: 15px;
     border-top: 1px solid var(--border);
 }
 
-/* Mostrar el estado seleccionado */
-
-.asistente:has(#empty:checked) .empty-state,
-.asistente:has(#loading:checked) .loading-state,
-.asistente:has(#answer:checked) .answer-state,
-.asistente:has(#error:checked) .error-state {
+/* Los radios están antes de .chat: cada uno muestra una sección independiente. */
+#empty:checked~.chat .empty-state,
+#loading:checked~.chat .loading-state,
+#answer:checked~.chat .answer-state,
+#error:checked~.chat .error-state,
+#loan:checked~.chat .loan-state,
+#duration:checked~.chat .duration-state,
+#renew:checked~.chat .renew-state,
+#register:checked~.chat .register-state,
+#programming:checked~.chat .programming-state {
     display: block;
 }
 
-
-/* ESTADO VACÍO */
-
 .state-icon {
-    font-size: 1.5rem;
+    font-size: 1.6rem;
 }
 
 .estado h3 {
@@ -250,38 +228,34 @@ body {
 
 .estado>p {
     color: var(--muted);
-    font-size: .86rem;
+    font-size: .88rem;
     line-height: 1.5;
 }
-
-
-/* MENSAJES DEL CHAT*/
 
 .mensaje {
     max-width: 88%;
     margin: 10px 0;
-    padding: 11px 14px;
+    padding: 12px 15px;
     border-radius: 15px;
     font-size: .9rem;
-    line-height: 1.5;
+    line-height: 1.55;
 }
 
 .mensaje strong {
     display: block;
     margin-bottom: 5px;
-    font-size: .78rem;
 }
 
-/* Mensaje del coder */
+.mensaje p {
+    margin: 7px 0 0;
+}
 
-.mensaje.usuario {
+.usuario {
     margin-left: auto;
     background: linear-gradient(135deg, #754cf0, #5b35c9);
     color: #fff;
     border-bottom-right-radius: 5px;
 }
-
-/* Respuesta del asistente */
 
 .mensaje.asistente {
     background: #fff;
@@ -289,22 +263,17 @@ body {
     border-bottom-left-radius: 5px;
 }
 
-/* Error honesto */
-
-.mensaje.asistente.error {
+.mensaje.error {
     background: #fff8f6;
     border-color: #ffd4c9;
 }
 
-
-/* FUENTE DE LA RESPUESTA */
-
 .fuente {
-    margin: 9px 0 0;
+    margin-top: 10px !important;
     padding-top: 8px;
     border-top: 1px solid #7047eb20;
     color: var(--muted);
-    font-size: .77rem;
+    font-size: .78rem;
 }
 
 .fuente a {
@@ -312,30 +281,25 @@ body {
     font-weight: 700;
 }
 
-
-/* NOTAS Y VOLVER AL INICIO */
-
 .state-note {
-    font-size: .75rem !important;
     color: #8b8498 !important;
+    font-size: .76rem !important;
 }
 
 .back-link {
     display: inline-block;
+    margin-top: 5px;
     color: var(--deep);
-    font-size: .8rem;
+    font-size: .82rem;
     font-weight: 700;
     text-decoration: underline;
     cursor: pointer;
 }
 
-
-/* ANIMACIÓN DE CARGA */
-
 .typing {
     display: flex;
     gap: 5px;
-    margin: 6px 0;
+    margin: 8px 0;
 }
 
 .typing i {
@@ -361,13 +325,10 @@ body {
     }
 }
 
-
-/* FORMULARIO */
-
 .formulario {
     display: grid;
     grid-template-columns: 1fr auto;
-    gap: 8px;
+    gap: 9px;
     margin-top: 18px;
 }
 
@@ -377,20 +338,20 @@ body {
 }
 
 .formulario label {
-    font-size: .8rem;
+    font-size: .83rem;
     font-weight: 700;
 }
 
 .formulario input {
     min-width: 0;
-    padding: 12px 14px;
+    padding: 13px 15px;
     border: 1px solid #d8cdf7;
     border-radius: 999px;
     background: #f8f7fb;
 }
 
 .formulario button {
-    padding: 0 17px;
+    padding: 0 19px;
     border: 0;
     border-radius: 999px;
     background: #b9afd5;
@@ -400,20 +361,17 @@ body {
 
 .formulario small {
     color: var(--muted);
-    font-size: .72rem;
+    font-size: .73rem;
     line-height: 1.4;
 }
-
-
-/* ATENCIÓN HUMANA */
 
 .human-card {
     display: grid;
     grid-template-columns: auto 1fr;
     gap: 10px 13px;
     align-items: start;
-    margin-top: 16px;
-    padding: 16px;
+    margin-top: 17px;
+    padding: 17px;
     border: 1px solid var(--border);
     border-radius: 16px;
     background: linear-gradient(120deg, #f8f4ff, #fff);
@@ -422,35 +380,35 @@ body {
 .human-symbol {
     display: grid;
     place-items: center;
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     border-radius: 14px;
     background: #eae2ff;
-    font-size: 1.2rem;
+    font-size: 1.25rem;
 }
 
-.human-card h2 {
+.human-copy h2 {
     margin: 0 0 5px;
-    font-size: .98rem;
+    font-size: 1rem;
 }
 
-.human-card p {
+.human-copy p {
     margin: 0;
     color: var(--muted);
-    font-size: .82rem;
-    line-height: 1.45;
+    font-size: .84rem;
+    line-height: 1.5;
 }
 
 .humano {
     display: inline-block;
     justify-self: start;
     grid-column: 2;
-    padding: 10px 15px;
+    padding: 10px 16px;
     border-radius: 999px;
     background: var(--purple);
     color: #fff;
     text-decoration: none;
-    font-size: .82rem;
+    font-size: .83rem;
     font-weight: 700;
 }
 
@@ -461,54 +419,19 @@ body {
 .human-card small {
     grid-column: 2;
     color: #8b8498;
-    font-size: .7rem;
+    font-size: .72rem;
 }
-
-
-/* REGISTRO DE MEJORAS */
-
-.mejoras {
-    margin-top: 16px;
-    padding: 16px;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    background: #fcfbff;
-}
-
-.mejoras h2 {
-    margin: 0 0 8px;
-    color: var(--deep);
-    font-size: 1rem;
-}
-
-.mejoras p,
-.mejoras li {
-    color: var(--muted);
-    font-size: .82rem;
-    line-height: 1.5;
-}
-
-.mejoras ul {
-    padding-left: 20px;
-}
-
-
-/* PIE DE PÁGINA */
 
 footer {
     display: flex;
     justify-content: space-between;
     gap: 10px;
-    margin-top: 17px;
+    margin-top: 18px;
     color: var(--muted);
-    font-size: .7rem;
+    font-size: .72rem;
 }
 
-
-/* DISEÑO RESPONSIVE */
-
-@media (max-width: 540px) {
-
+@media (max-width: 600px) {
     body {
         padding: 10px;
     }
@@ -526,10 +449,6 @@ footer {
         max-width: 96%;
     }
 
-    footer {
-        flex-direction: column;
-    }
-
     .human-card {
         grid-template-columns: 1fr;
     }
@@ -539,4 +458,38 @@ footer {
         grid-column: 1;
     }
 
+    footer {
+        flex-direction: column;
+    }
+}
+
+
+/* Navegación sin JavaScript: cada pregunta enlaza con su respuesta.
+   El navegador desplaza automáticamente la pantalla al elemento objetivo. */
+.choice {
+    color: inherit;
+    text-decoration: none;
+}
+
+.estado {
+    display: none;
+    scroll-margin-top: 24px;
+}
+
+.estado:target {
+    display: block;
+}
+
+.empty-state {
+    display: block;
+}
+
+.estado:target~.empty-state {
+    display: none;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 8px;
+    text-decoration: underline;
 }

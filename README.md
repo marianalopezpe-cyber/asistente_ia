@@ -1,8 +1,13 @@
 # asistente_ia
 
-Biblioteca RIWI - Maqueta solo HTML y CSS\n\nAbre index.html en el navegador.
+Biblioteca RIWI - Maqueta solo HTML y CSS
+
 Los estados y recorridos se muestran con controles radio y etiquetas HTML estilizadas mediante CSS;
-no se utiliza JavaScript.\nLimitación: el campo de texto no procesa preguntas libres y el estado de carga es ilustrativo.
+no se utiliza JavaScript.
+
+## Limitación: 
+el campo de texto no procesa preguntas libres y el estado de carga es ilustrativo.
+
 Las preguntas predefinidas permiten recorrer las pantallas.\nEl correo de contacto es ilustrativo y debe reemplazarse por el canal oficial.
 Los datos de catálogo son ejemplos.\n
 
@@ -11,9 +16,9 @@ Los datos de catálogo son ejemplos.\n
 En el desarrollo del asistente, se exploró ek desarrollo del asistente con el proveedor de inteligencia aritficial Lovable. Este fue el resultado
 https://riwi-biblioteca-viva.lovable.app/
 
-Aqui, el asistente se encuentre en la parte inferior derecha.
+Aqui, el asistente se encuentre en la parte inferior derecha en formato tipo chatbot.
 
-## ## 1. Resumen de funciones y decisiones
+## 1. Resumen de funciones y decisiones
 
 ### Uso por varios usuarios
 
@@ -27,7 +32,7 @@ Para garantizar que los usuarios sepan con quién están interactuando, el asist
 
 También se informa que las respuestas son generadas mediante inteligencia artificial. Esta decisión busca evitar que las personas confundan el asistente con un funcionario de la biblioteca y promover un uso consciente de la herramienta.
 
-### Prevención de información inventada
+## Prevención de información inventada
 
 Para reducir el riesgo de que el asistente presente información incorrecta como si fuera verdadera, se establecieron las siguientes medidas:
 
@@ -43,8 +48,25 @@ Para reducir el riesgo de que el asistente presente información incorrecta como
 
 Para las demostraciones se utiliza un catálogo de ejemplo con cuatro registros ficticios, identificados explícitamente como datos de demostración. Estos registros no deben interpretarse como información real de la biblioteca.
 
-### Control humano y responsabilidad
+## Control humano y responsabilidad
 
 El asistente funciona como una herramienta de orientación y consulta, no como sustituto del personal de la biblioteca. Las decisiones que puedan tener consecuencias importantes para los usuarios deben contar con intervención humana.
 
 Estas decisiones se fundamentan en principios de privacidad, transparencia, consentimiento, equidad y responsabilidad en el uso de inteligencia artificial.
+
+## MEJORAS REALIZADAS DESPUÉS DE REVISAR Y PROBAR LA MAQUETA
+
+1. Se corrigió el recorrido de las consultas para que al seleccionar una pregunta se llegue directamente a su respuesta, en lugar de dejar al usuario en el listado.
+
+2. Se incorporaron nuevas preguntas predeterminadas para ampliar los temas que se pueden consultar:
+   - ¿Cómo puedo solicitar un préstamo?
+   - ¿Cuántos días puedo tener un libro?
+   - ¿Puedo renovar un préstamo?
+   - ¿Qué necesito para inscribirme?
+   - ¿Tienen libros de programación?
+
+3. Se agregó la opción “Volver a las preguntas” desde las respuestas para facilitar la navegación.
+
+4. Se ajustó el botón de reinicio para regresar al inicio del recorrido.
+
+5. Se revisó la navegación entre los estados para evitar que la vista de carga oculte las demás respuestas.
